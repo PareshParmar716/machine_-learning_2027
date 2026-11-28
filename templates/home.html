@@ -1,0 +1,900 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>EduPredict | Student Performance AI</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: #f6f7fc;
+            color: #202642;
+        }
+
+        a {
+            text-decoration: none;
+        }
+
+        /* NAVBAR */
+
+        .navbar {
+            height: 75px;
+            padding: 0 9%;
+            background: white;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 2px 15px #00000008;
+        }
+
+        .logo {
+            font-size: 23px;
+            font-weight: 800;
+            color: #202642;
+        }
+
+        .logo span {
+            color: #6254e7;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 35px;
+        }
+
+        .nav-links a {
+            color: #77809a;
+            font-size: 13px;
+            font-weight: 600;
+        }
+
+        .nav-links a:hover {
+            color: #6254e7;
+        }
+
+        .nav-btn {
+            background: #6254e7;
+            color: white;
+            padding: 12px 20px;
+            border-radius: 8px;
+            font-size: 12px;
+            font-weight: 700;
+        }
+
+        /* HERO */
+
+        .hero {
+            min-height: 560px;
+            padding: 90px 10%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 50px;
+            background: linear-gradient(120deg, #fff, #f0efff);
+        }
+
+        .hero-content {
+            max-width: 600px;
+        }
+
+        .tag {
+            display: inline-block;
+            background: #eeedff;
+            color: #6254e7;
+            padding: 10px 16px;
+            border-radius: 30px;
+            font-size: 10px;
+            font-weight: 800;
+            letter-spacing: 1px;
+            margin-bottom: 25px;
+        }
+
+        .hero h1 {
+            font-size: clamp(38px, 5vw, 58px);
+            line-height: 1.15;
+            color: #171c38;
+            letter-spacing: -2px;
+        }
+
+        .hero h1 span {
+            display: block;
+            color: #6254e7;
+        }
+
+        .hero p {
+            color: #77809a;
+            line-height: 1.9;
+            font-size: 14px;
+            margin-top: 23px;
+        }
+
+        .hero-btn {
+            display: inline-block;
+            background: #6254e7;
+            color: white;
+            padding: 16px 25px;
+            border-radius: 9px;
+            margin-top: 30px;
+            font-size: 13px;
+            font-weight: 700;
+            transition: .3s;
+        }
+
+        .hero-btn:hover {
+            background: #4939cb;
+            transform: translateY(-3px);
+        }
+
+        /* HERO DASHBOARD */
+
+        .dashboard {
+            width: 380px;
+            padding: 30px;
+            background: white;
+            border-radius: 18px;
+            box-shadow: 0 20px 60px #37306e18;
+        }
+
+        .dashboard h3 {
+            font-size: 18px;
+            color: #202642;
+        }
+
+        .dashboard small {
+            display: block;
+            margin-top: 8px;
+            color: #77809a;
+        }
+
+        .chart {
+            height: 170px;
+            display: flex;
+            justify-content: space-around;
+            align-items: flex-end;
+            background: #f8f7ff;
+            padding: 20px;
+            margin-top: 30px;
+            border-radius: 12px;
+        }
+
+        .bar {
+            width: 28px;
+            background: linear-gradient(#9588f7, #6254e7);
+            border-radius: 6px 6px 0 0;
+        }
+
+        .bar:nth-child(1) { height: 40%; }
+        .bar:nth-child(2) { height: 65%; }
+        .bar:nth-child(3) { height: 50%; }
+        .bar:nth-child(4) { height: 85%; }
+        .bar:nth-child(5) { height: 70%; }
+        .bar:nth-child(6) { height: 100%; }
+
+        .dashboard-footer {
+            margin-top: 22px;
+            padding: 15px;
+            background: #f0efff;
+            border-radius: 9px;
+            color: #6254e7;
+            font-size: 12px;
+            font-weight: 700;
+        }
+
+        /* FEATURES */
+
+        .features {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            padding: 35px 10%;
+            background: white;
+            gap: 20px;
+        }
+
+        .feature {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .feature-icon {
+            width: 45px;
+            height: 45px;
+            background: #eeedff;
+            display: grid;
+            place-items: center;
+            border-radius: 12px;
+            font-size: 21px;
+        }
+
+        .feature h4 {
+            font-size: 13px;
+        }
+
+        .feature p {
+            font-size: 10px;
+            color: #77809a;
+            margin-top: 5px;
+        }
+
+        /* PREDICTION */
+
+        .prediction-section {
+            padding: 90px 9%;
+        }
+
+        .section-heading {
+            text-align: center;
+            margin-bottom: 45px;
+        }
+
+        .section-heading span {
+            color: #6254e7;
+            font-size: 10px;
+            font-weight: 800;
+            letter-spacing: 2px;
+        }
+
+        .section-heading h2 {
+            font-size: 34px;
+            color: #171c38;
+            margin: 15px 0;
+        }
+
+        .section-heading p {
+            color: #77809a;
+            font-size: 13px;
+        }
+
+        .prediction-layout {
+            max-width: 1100px;
+            margin: auto;
+            display: grid;
+            grid-template-columns: 1fr 290px;
+            gap: 25px;
+            align-items: start;
+        }
+
+        .form-card {
+            background: white;
+            padding: 35px;
+            border-radius: 15px;
+            box-shadow: 0 15px 45px #1f26500c;
+        }
+
+        .form-card h3 {
+            font-size: 19px;
+            margin-bottom: 8px;
+        }
+
+        .form-description {
+            color: #77809a;
+            font-size: 11px;
+            margin-bottom: 30px;
+        }
+
+        .form-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 23px 20px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 10px;
+            font-size: 12px;
+            font-weight: 700;
+        }
+
+        .form-group select,
+        .form-group input {
+            width: 100%;
+            height: 49px;
+            padding: 0 13px;
+            border: 1px solid #e5e7f0;
+            border-radius: 8px;
+            background: #fbfbfe;
+            outline: none;
+            font-family: inherit;
+            font-size: 12px;
+        }
+
+        .form-group select:focus,
+        .form-group input:focus {
+            border-color: #6254e7;
+            box-shadow: 0 0 0 3px #6254e718;
+        }
+
+        .predict-btn {
+            width: 100%;
+            height: 53px;
+            background: #6254e7;
+            border: none;
+            color: white;
+            border-radius: 9px;
+            font-size: 13px;
+            font-weight: 700;
+            cursor: pointer;
+            margin-top: 30px;
+            transition: .3s;
+        }
+
+        .predict-btn:hover {
+            background: #4939cb;
+            transform: translateY(-2px);
+        }
+
+        /* RESULT */
+
+        .result-card {
+            background: linear-gradient(150deg, #242044, #17182e);
+            color: white;
+            border-radius: 15px;
+            padding: 28px;
+            min-height: 340px;
+        }
+
+        .result-card .result-label {
+            color: #b9afff;
+            font-size: 10px;
+            font-weight: 800;
+            letter-spacing: 2px;
+        }
+
+        .result-card h3 {
+            margin-top: 20px;
+            font-size: 21px;
+        }
+
+        .result-number {
+            font-size: 55px;
+            font-weight: 800;
+            margin: 25px 0;
+        }
+
+        .result-number small {
+            font-size: 14px;
+            color: #aaa6c8;
+        }
+
+        .result-card p {
+            color: #c1bfd5;
+            font-size: 11px;
+            line-height: 1.8;
+        }
+
+        .placeholder {
+            margin-top: 35px;
+            padding: 25px 10px;
+            border: 1px dashed #ffffff40;
+            border-radius: 10px;
+            text-align: center;
+            color: #c1bfd5;
+            font-size: 11px;
+        }
+
+        .placeholder span {
+            display: block;
+            font-size: 25px;
+            margin-bottom: 10px;
+        }
+
+        .success {
+            display: inline-block;
+            margin-top: 20px;
+            padding: 9px 12px;
+            background: #159b7030;
+            color: #66e2b7;
+            border-radius: 6px;
+            font-size: 10px;
+        }
+
+        /* ABOUT */
+
+        .about {
+            padding: 85px 10%;
+            background: white;
+            text-align: center;
+        }
+
+        .about h2 {
+            font-size: 32px;
+            color: #171c38;
+            margin-bottom: 20px;
+        }
+
+        .about p {
+            max-width: 750px;
+            margin: auto;
+            color: #77809a;
+            font-size: 13px;
+            line-height: 2;
+        }
+
+        .tech-stack {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 15px;
+            margin-top: 35px;
+        }
+
+        .tech {
+            background: #f0efff;
+            color: #6254e7;
+            padding: 13px 22px;
+            border-radius: 8px;
+            font-size: 12px;
+            font-weight: 700;
+        }
+
+        /* FOOTER */
+
+        footer {
+            background: #15182e;
+            padding: 35px 10%;
+            text-align: center;
+            color: #a6a9bd;
+            font-size: 11px;
+            line-height: 2;
+        }
+
+        footer strong {
+            color: white;
+        }
+
+        /* RESPONSIVE */
+
+        @media(max-width: 900px) {
+            .hero {
+                padding: 70px 6%;
+            }
+
+            .dashboard {
+                width: 330px;
+            }
+
+            .prediction-layout {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media(max-width: 650px) {
+            .navbar {
+                padding: 15px 5%;
+                height: auto;
+                flex-wrap: wrap;
+                gap: 15px;
+            }
+
+            .nav-links {
+                width: 100%;
+                justify-content: center;
+                gap: 20px;
+                order: 3;
+            }
+
+            .nav-btn {
+                font-size: 10px;
+                padding: 10px;
+            }
+
+            .hero {
+                flex-direction: column;
+                text-align: center;
+                padding: 65px 6%;
+            }
+
+            .hero h1 {
+                font-size: 39px;
+            }
+
+            .dashboard {
+                width: 100%;
+                max-width: 380px;
+            }
+
+            .features {
+                grid-template-columns: 1fr;
+                padding: 30px 8%;
+            }
+
+            .prediction-section {
+                padding: 65px 5%;
+            }
+
+            .section-heading h2 {
+                font-size: 27px;
+            }
+
+            .form-card {
+                padding: 23px 17px;
+            }
+
+            .form-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .about {
+                padding: 65px 7%;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- NAVBAR -->
+
+    <nav class="navbar">
+
+        <div class="logo">
+            Edu<span>Predict</span>
+        </div>
+
+        <div class="nav-links">
+            <a href="#home">Home</a>
+            <a href="#about">About</a>
+            <a href="#prediction">Prediction</a>
+        </div>
+
+        <a href="#prediction" class="nav-btn">
+            Get Started →
+        </a>
+
+    </nav>
+
+
+    <!-- HERO SECTION -->
+
+    <section class="hero" id="home">
+
+        <div class="hero-content">
+
+            <span class="tag">
+                ✦ MACHINE LEARNING PROJECT
+            </span>
+
+            <h1>
+                Student Performance
+                <span>Prediction System</span>
+            </h1>
+
+            <p>
+                Discover student academic performance with
+                Machine Learning. Enter student information
+                and receive an estimated mathematics score
+                using our trained prediction model.
+            </p>
+
+            <a href="#prediction" class="hero-btn">
+                Start Prediction →
+            </a>
+
+        </div>
+
+
+        <div class="dashboard">
+
+            <h3>Academic Analytics</h3>
+
+            <small>Student performance overview</small>
+
+            <div class="chart">
+                <div class="bar"></div>
+                <div class="bar"></div>
+                <div class="bar"></div>
+                <div class="bar"></div>
+                <div class="bar"></div>
+                <div class="bar"></div>
+            </div>
+
+            <div class="dashboard-footer">
+                ✦ AI Powered Student Analysis
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- FEATURES -->
+
+    <section class="features">
+
+        <div class="feature">
+            <div class="feature-icon">🎯</div>
+            <div>
+                <h4>Smart Prediction</h4>
+                <p>Machine Learning based estimation</p>
+            </div>
+        </div>
+
+        <div class="feature">
+            <div class="feature-icon">📊</div>
+            <div>
+                <h4>Data Analysis</h4>
+                <p>Student academic information</p>
+            </div>
+        </div>
+
+        <div class="feature">
+            <div class="feature-icon">⚡</div>
+            <div>
+                <h4>Instant Results</h4>
+                <p>Fast model predictions</p>
+            </div>
+        </div>
+
+    </section>
+
+
+    <!-- PREDICTION SECTION -->
+
+    <section class="prediction-section" id="prediction">
+
+        <div class="section-heading">
+
+            <span>STUDENT ANALYSIS</span>
+
+            <h2>Predict Student Performance</h2>
+
+            <p>
+                Complete the form below to estimate the
+                student's mathematics examination score.
+            </p>
+
+        </div>
+
+
+        <div class="prediction-layout">
+
+            <!-- INPUT FORM -->
+
+            <div class="form-card">
+
+                <h3>Student Information</h3>
+
+                <p class="form-description">
+                    Enter accurate student details for prediction.
+                </p>
+
+                <form action="{{ url_for('predict_datapoint') }}"
+                      method="POST">
+
+                    <div class="form-grid">
+
+                        <div class="form-group">
+
+                            <label>Gender</label>
+
+                            <select name="gender" required>
+                                <option value="">Select Gender</option>
+                                <option value="male">Male</option>
+                                <option value="female">Female</option>
+                            </select>
+
+                        </div>
+
+
+                        <div class="form-group">
+
+                            <label>Race / Ethnicity</label>
+
+                            <select name="race_ethnicity" required>
+                                <option value="">Select Group</option>
+                                <option value="group A">Group A</option>
+                                <option value="group B">Group B</option>
+                                <option value="group C">Group C</option>
+                                <option value="group D">Group D</option>
+                                <option value="group E">Group E</option>
+                            </select>
+
+                        </div>
+
+
+                        <div class="form-group">
+
+                            <label>Parental Education</label>
+
+                            <select name="parental_level_of_education" required>
+                                <option value="">Select Education</option>
+                                <option value="some high school">Some High School</option>
+                                <option value="high school">High School</option>
+                                <option value="some college">Some College</option>
+                                <option value="associate's degree">Associate's Degree</option>
+                                <option value="bachelor's degree">Bachelor's Degree</option>
+                                <option value="master's degree">Master's Degree</option>
+                            </select>
+
+                        </div>
+
+
+                        <div class="form-group">
+
+                            <label>Lunch Type</label>
+
+                            <select name="lunch" required>
+                                <option value="">Select Lunch Type</option>
+                                <option value="standard">Standard</option>
+                                <option value="free/reduced">Free / Reduced</option>
+                            </select>
+
+                        </div>
+
+
+                        <div class="form-group">
+
+                            <label>Test Preparation Course</label>
+
+                            <select name="test_preparation_course" required>
+                                <option value="">Select Course</option>
+                                <option value="none">None</option>
+                                <option value="completed">Completed</option>
+                            </select>
+
+                        </div>
+
+
+                        <div class="form-group">
+
+                            <label>Reading Score</label>
+
+                            <input
+                                type="number"
+                                name="reading_score"
+                                min="0"
+                                max="100"
+                                step="1"
+                                placeholder="Enter reading score"
+                                required
+                            >
+
+                        </div>
+
+
+                        <div class="form-group">
+
+                            <label>Writing Score</label>
+
+                            <input
+                                type="number"
+                                name="writing_score"
+                                min="0"
+                                max="100"
+                                step="1"
+                                placeholder="Enter writing score"
+                                required
+                            >
+
+                        </div>
+
+                    </div>
+
+
+                    <button type="submit" class="predict-btn">
+                        Predict Student Performance →
+                    </button>
+
+                </form>
+
+            </div>
+
+
+            <!-- RESULT PANEL -->
+
+            <div class="result-card">
+
+                <div class="result-label">
+                    AI PREDICTION RESULT
+                </div>
+
+                <h3>Mathematics Score</h3>
+
+                {% if results is not none and results != '' %}
+
+                    <div class="result-number">
+                        {{ "%.2f"|format(results|float) }}
+                        <small>/ 100</small>
+                    </div>
+
+                    <p>
+                        Your student's estimated mathematics
+                        score based on the submitted information.
+                    </p>
+
+                    <div class="success">
+                        ✓ Prediction generated successfully
+                    </div>
+
+                {% else %}
+
+                    <div class="placeholder">
+                        <span>📊</span>
+                        Your prediction will appear here.
+                    </div>
+
+                    <p style="margin-top:20px;">
+                        Enter the student information and click
+                        the prediction button to see the result.
+                    </p>
+
+                {% endif %}
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- ABOUT SECTION -->
+
+    <section class="about" id="about">
+
+        <h2>About EduPredict</h2>
+
+        <p>
+            EduPredict is a Machine Learning based Student
+            Performance Prediction System. It analyzes
+            demographic information, parental education,
+            lunch type, test preparation, reading scores
+            and writing scores to estimate mathematics
+            examination performance.
+
+            The project demonstrates an end-to-end Machine
+            Learning workflow using Python and Flask.
+        </p>
+
+        <div class="tech-stack">
+
+            <div class="tech">Python</div>
+            <div class="tech">Flask</div>
+            <div class="tech">Pandas</div>
+            <div class="tech">Scikit-Learn</div>
+            <div class="tech">Machine Learning</div>
+
+        </div>
+
+    </section>
+
+
+    <!-- FOOTER -->
+
+    <footer>
+
+        <strong>EduPredict</strong>
+
+        <p>
+            Student Performance Prediction System
+        </p>
+
+        <p>
+            Developed using Python, Flask & Machine Learning
+        </p>
+
+        <p>
+            © 2026 EduPredict. All rights reserved.
+        </p>
+
+    </footer>
+
+</body>
+</html>
